@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+
+{% block content  %}
+<div class= 'container text-center bg-light shadow-lg h-auto  p-2 form-layout'>
+    <div class="container mt-4">
+        {% if messages %}
+          <div class="d-flex justify-content-center w-100 fixed-top mt-5" style="pointer-events: none;">
+            {% for message in messages %}
+                <div class="alert alert-primary-{{ message.tags }} alert-dismissible shadow-lg "  style='pointer-events: auto; min-width: 300px;' fade show role='alert'> 
+                  {{message}}
+                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      <div class="d-flex justify-content-between align-items-center mb-4">
+          <h1 class="h3 mb-0 text-gray-800">Dashboard</h1>
+
+          <div class="d-flex align-items-center">
+              <form class="d-flex me-4" action='{% url "search" %}'> 
+                  <input class="form-control form-control-sm me-2  rounded-pill" data-bs-theme="light" type="search" placeholder="Search" name='query'>
+                  <button class="btn btn-outline-primary btn-sm rounded-pill" type="submit">Search</button>
+              </form>
+              
+              <a class="btn btn-primary btn-sm  rounded-pill text-bold" href="{% url 'record' %}">
+                  <i class="fas fa-plus"></i> New Record
+              </a>
+          </div>
+
+      </div>
+  </div>
+<table class="table">
+    <thead class="table-primary ">
+      <tr>
+        <th scope="col"><i class="fa-regular fa-user"></i> Username</th>
+        <th scope="col"><i class="fa-solid fa-phone"></i> Phone</th>
+        <th scope="col"><i class="fa-solid fa-arrow-up-short-wide"></i> Tall</th>
+        <th scope="col"><i class="fa-solid fa-weight-scale"></i> Wedight</th>
+        <th scope="col"><i class="fa-solid fa-location-dot"></i> address</th>
+        <th scope="col"><i class="fa-solid fa-user-group"></i> Cetogry</th>
+        <th scope="col"><i class="fa-solid fa-calendar-week"></i> Date</th>
+        <th scope="col"><i class="fa-solid fa-eye"></i> View</th>
+      </tr>
+    </thead>
+    <tbody>
+    
+    {% if all_data %}
+    {% for data in all_data %}
+        <tr>
+        <td>{{data.first_name}} {{data.last_name}}</td>
+        <td>{{data.phone}}</td>
+        <td>{{data.tall}}</td>
+        <td>{{data.wedight}}</td>
+        <td>{{data.address}}</td>
+        <td>{{data.category}}</td>
+        <td>{{data.create_at}}</td>
+        <td><a class="btn btn-outline-primary rounded-pill text-bold" href="{% url 'view_record' data.id %}" role="button">View</a></td>
+        </tr>
+    {% endfor %}
+    {% else %}
+    <tr>
+      <td>
+        <div class="alert alert-primary alert-dismissible fade show" role="alert">
+          You don't have any record...
+        </div>
+      </td>
+    </tr>
+    {% endif %}
+
+  </tbody>
+</table>
+</div>
+
+{% endblock content %}

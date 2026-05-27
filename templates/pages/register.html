@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+
+{% block content  %}
+    <div class= 'container bg-light shadow-md p-5 form-layout'>
+        <h1>register</h1>
+        <br>
+        <form method="POST">
+            {% csrf_token %}
+            {% for field in form %}
+                {% if field.errors %}
+                    <div class="alert alert-primary alert-dismissible fade show" role="alert">
+                        {{ field.errors }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endif %}
+            {% endfor %}
+            {{ form.as_p }}
+            <br>
+            <Button class="btn btn-primary" type="submit">register</Button>
+        </form>
+    </div>
+{% endblock content %}

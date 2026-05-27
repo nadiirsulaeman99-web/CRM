@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+
+
+{% block content  %}
+<div class="container text-center">    
+    <div class="col-md-9 mx-auto">
+        <div class="card m-0  ">
+            <div class="card-body">
+                
+                <div class="row img-fluid g-2">
+                    <div class="col-3 ">
+                    <img src="data:image/jpeg;base64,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" class="rounded float-start" alt="sawir">
+                </div>
+                    <h1 class="col-9">⟬ {{record.first_name}} {{record.last_name}} ⟭</h1>
+                </div>
+                <hr>
+
+                <div class="row">
+                    <div class="col-sm-3">
+                    <h6 class="mb-0">Phone</h6>
+                </div>
+                    <div class="col-sm-9 text-secondary">{{record.phone}}</div>
+                </div>
+                <hr>
+
+                <div class="row">
+                    <div class="col-sm-3">
+                    <h6 class="mb-0">tall</h6>
+                </div>
+                    <div class="col-sm-9 text-secondary">{{record.tall}}</div>
+                </div>
+                <hr>
+
+                <div class="row">
+                    <div class="col-sm-3">
+                    <h6 class="mb-0">wedight</h6>
+                </div>
+                    <div class="col-sm-9 text-secondary">{{record.wedight}}</div>
+                </div>
+                <hr>
+
+                <div class="row">
+                    <div class="col-sm-3">
+                        <h6 class="mb-0">address</h6>
+                </div>
+                    <div class="col-sm-9 text-secondary">{{record.address}}</div>
+                </div>
+                <hr>
+
+                <div class="row">
+                    <div class="col-sm-3">
+                        <h6 class="mb-0">category</h6>
+                </div>
+                    <div class="col-sm-9 text-secondary">{{record.category}} </div>
+                </div>
+                <hr>
+
+                <div class="row">
+                    <div class="col-sm-3">
+                        <h6 class="mb-0">Date</h6>
+                </div>
+                    <div class="col-sm-9 text-secondary">{{record.create_at}} </div>
+                </div>
+                <hr>
+
+                <div class="row">
+                <div class="col-sm-12 ">
+                        <a class="btn btn-outline-primary rounded-pill text-bold" href="{% url 'delete_record' record.id %}" role="button"><i class="fa-solid fa-trash-can"></i> Delete</a>
+                        <a class="btn btn-outline-primary rounded-pill text-bold" href="{% url 'update_record' record.id %}" role="button"><i class="fa-regular fa-pen-to-square"></i> Edit</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+
+
+
+
+
+
+
+
+
+
+    {% comment %} {% if user.is_authenticated %}
+        <a class="btn btn-outline-primary rounded-pill text-bold" href="{% url 'Dashbord' %}" role="button">Dashbord</a>
+    {% else %}
+        <a class="btn btn-outline-primary rounded-start-pill" href="{% url 'register' %}" role="button">SinUP</a><a class="btn btn-outline-primary  rounded-end-pill" href="{% url 'login' %}" role="button">Login</a>
+    {% endif %}
+        <hr style="border:2px solid #000; margin-top: 20px ">
+ {% endcomment %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+
+{% block content  %}
+    <div class= 'container bg-light shadow-md p-5 form-layout'>
+        <h1>Record</h1>
+        <br>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <br>
+            <Button class="btn btn-outline-primary rounded-pill text-bold" type="submit">Save</Button>
+        </form>
+    </div>
+{% endblock content %}

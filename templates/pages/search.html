@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+
+{% block content  %}
+<div class= 'container text-center bg-light shadow-lg h-auto  p-2 form-layout'>
+<table class="table">
+    <thead class="table-primary ">
+    {% if results %}
+
+      <tr>
+        <th scope="col">ID</th>
+        <th scope="col"><i class="fa-regular fa-user"></i> Username</th>
+        <th scope="col"><i class="fa-solid fa-phone"></i> Phone</th>
+        <th scope="col"><i class="fa-solid fa-arrow-up-short-wide"></i> Tall</th>
+        <th scope="col"><i class="fa-solid fa-weight-scale"></i> Wedight</th>
+        <th scope="col"><i class="fa-solid fa-location-dot"></i> address</th>
+        <th scope="col"><i class="fa-solid fa-user-group"></i> Cetogry</th>
+        <th scope="col"><i class="fa-solid fa-calendar-week"></i> Date</th>
+        <th scope="col"><i class="fa-solid fa-eye"></i> View</th>
+      </tr>
+    </thead>
+    <tbody>
+    
+    {% for data in results %}
+        <tr>
+        <td>{{data.id}}</td>
+        <td>{{data.first_name}} {{data.last_name}}</td>
+        <td>{{data.phone}}</td>
+        <td>{{data.tall}}</td>
+        <td>{{data.wedight}}</td>
+        <td>{{data.address}}</td>
+        <td>{{data.category}}</td>
+        <td>{{data.create_at}}</td>
+        <td><a class="btn btn-outline-primary rounded-pill text-bold" href="{% url 'view_record' data.id %}" role="button">View</a></td>
+        </tr>
+    {% endfor %}
+    {% else %}
+    <div class= 'container text-center p-5 '>
+        <h3>Not Found "{{query}}"...</h3>
+        <hr style="border:2px solid #000; margin-top: 20px ">
+    </div>
+    {% endif %}
+  </tbody>
+</table>
+</div>
+
+{% endblock content %}
